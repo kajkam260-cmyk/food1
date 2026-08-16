@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রসনাবিলাস | ঘরোয়া বাংলা রান্নাঘর</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --maroon:#7a1220;
+  --red:#c81e3a;
+  --vermilion:#e2472b;
+  --marigold:#e8a33d;
+  --marigold-deep:#c97f1f;
+  --teal:#0b6e4f;
+  --teal-deep:#08543c;
+  --ivory:#fff6e8;
+  --ivory-2:#fef0da;
+  --ink:#2b1810;
+  --ink-soft:#5a4436;
+  --paper:#fffdf8;
+  --line:rgba(43,24,16,0.12);
+  --shadow: 0 18px 40px -18px rgba(122,18,32,0.35);
+  --radius: 22px;
+  --font-display:'Baloo Da 2', sans-serif;
+  --font-body:'Hind Siliguri', sans-serif;
+  --font-tag:'Poppins', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--maroon);line-height:1.25;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+.eyebrow{
+  font-family:var(--font-tag);
+  font-size:12.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--teal-deep);
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--marigold-deep);display:inline-block;border-radius:2px;}
+.section-title{font-size:clamp(28px,4vw,42px);margin:10px 0 16px;}
+.section-lead{max-width:620px;color:var(--ink-soft);font-size:17px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-tag);font-weight:600;font-size:15px;
+  padding:14px 30px;border-radius:100px;cursor:pointer;border:2px solid transparent;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.btn-primary{background:var(--vermilion);color:#fff;box-shadow:0 12px 26px -10px rgba(226,71,43,.65);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 32px -10px rgba(226,71,43,.75);}
+.btn-outline{border-color:var(--maroon);color:var(--maroon);background:transparent;}
+.btn-outline:hover{background:var(--maroon);color:#fff;transform:translateY(-3px);}
+.btn-dark{background:var(--maroon);color:#fff;}
+.btn-dark:hover{background:var(--ink);transform:translateY(-3px);}
+
+/* scallop divider — nakshi-kantha inspired stitched wave */
+.scallop{width:100%;height:34px;display:block;}
+.scallop-top{margin-bottom:-1px;}
+.scallop-bottom{margin-top:-1px;transform:scaleY(-1);}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:18px 0;
+  transition:padding .3s ease, background .3s ease, box-shadow .3s ease;
+}
+header.scrolled{
+  padding:10px 0;background:rgba(255,246,232,.92);backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px -14px rgba(43,24,16,.25);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--maroon);}
+.logo span.mark{
+  width:42px;height:42px;border-radius:50%;background:conic-gradient(from 220deg,var(--marigold),var(--vermilion),var(--teal),var(--marigold));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;box-shadow:var(--shadow);
+}
+.nav-links{display:flex;gap:34px;align-items:center;font-weight:600;font-size:15.5px;}
+.nav-links a{position:relative;padding:4px 0;color:var(--ink);}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--vermilion);transition:width .25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:16px;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:210;}
+.burger span{width:26px;height:3px;background:var(--maroon);border-radius:3px;transition:.3s;}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;padding:150px 0 40px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(232,163,61,.35), transparent 45%),
+    radial-gradient(circle at 4% 90%, rgba(11,110,79,.18), transparent 40%),
+    var(--ivory);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;}
+.hero h1{font-size:clamp(36px,5.2vw,58px);margin:14px 0 20px;}
+.hero h1 em{font-style:normal;color:var(--vermilion);position:relative;}
+.hero-sub{font-size:18px;color:var(--ink-soft);max-width:520px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-mini-stats{display:flex;gap:30px;flex-wrap:wrap;}
+.hero-mini-stats div b{display:block;font-family:var(--font-display);font-size:24px;color:var(--maroon);}
+.hero-mini-stats div span{font-size:13px;color:var(--ink-soft);}
+
+.hero-visual{position:relative;}
+.plate-frame{
+  position:relative;border-radius:50%;
+  width:min(430px,90%);aspect-ratio:1/1;margin:0 auto;
+}
+.plate-frame::before{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  border:3px dashed rgba(122,18,32,.35);
+  animation:spin 40s linear infinite;
+}
+.plate-frame::after{
+  content:"";position:absolute;inset:-40px;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--marigold) 0 8%, transparent 8% 17%, var(--teal) 17% 25%, transparent 25% 34%, var(--vermilion) 34% 42%, transparent 42% 51%, var(--marigold) 51% 59%, transparent 59% 68%, var(--teal) 68% 76%, transparent 76% 85%, var(--vermilion) 85% 93%, transparent 93% 100%);
+  opacity:.25;filter:blur(1px);
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.plate-img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:8px solid var(--paper);box-shadow:var(--shadow);position:relative;z-index:2;
+}
+.floating-badge{
+  position:absolute;background:var(--paper);border-radius:18px;padding:12px 16px;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;z-index:3;
+  animation:float 5s ease-in-out infinite;
+}
+.floating-badge.b1{top:6%;left:-6%;}
+.floating-badge.b2{bottom:8%;right:-8%;animation-delay:1.5s;}
+.floating-badge .ico{font-size:22px;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* ============ MARQUEE RIBBON (signature element) ============ */
+.ribbon{
+  background:repeating-linear-gradient(135deg, var(--maroon) 0 26px, var(--vermilion) 26px 52px);
+  padding:16px 0;overflow:hidden;position:relative;
+  box-shadow:inset 0 6px 14px -8px rgba(0,0,0,.4), inset 0 -6px 14px -8px rgba(0,0,0,.4);
+}
+.ribbon-track{display:flex;width:max-content;animation:marquee 32s linear infinite;}
+.ribbon-track span{
+  font-family:var(--font-display);font-weight:700;font-size:20px;color:#fff8ea;
+  padding:0 26px;white-space:nowrap;letter-spacing:.02em;
+  text-shadow:0 2px 0 rgba(0,0,0,.25);
+}
+.ribbon-track span::after{content:"✦";margin-left:26px;color:var(--marigold);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ============ STATS BAR ============ */
+.stats{background:var(--paper);padding:0;}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:38px 20px;text-align:center;border-left:1px solid var(--line);}
+.stat:first-child{border-left:none;}
+.stat b{display:block;font-family:var(--font-display);font-size:34px;color:var(--vermilion);}
+.stat span{font-size:14px;color:var(--ink-soft);font-weight:600;}
+
+/* ============ ABOUT ============ */
+.about{padding:100px 0;background:var(--ivory);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-collage{position:relative;height:440px;}
+.about-collage img{position:absolute;object-fit:cover;border-radius:20px;box-shadow:var(--shadow);border:6px solid var(--paper);}
+.about-collage .img1{width:64%;height:78%;top:0;left:0;z-index:2;}
+.about-collage .img2{width:48%;height:52%;bottom:0;right:0;z-index:3;}
+.about-collage .swirl{position:absolute;top:-30px;right:-30px;width:110px;opacity:.5;}
+.about-text p{color:var(--ink-soft);margin:18px 0 26px;font-size:16.5px;}
+.about-list{display:flex;flex-direction:column;gap:14px;margin-bottom:30px;}
+.about-list li{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);}
+.about-list .tick{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;}
+
+/* ============ MENU ============ */
+.menu{padding:100px 0;background:var(--paper);position:relative;}
+.menu-head{text-align:center;max-width:640px;margin:0 auto 40px;}
+.menu-head .section-lead{margin:0 auto;}
+.tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:48px;}
+.tab-btn{
+  font-family:var(--font-tag);font-weight:600;font-size:14.5px;
+  padding:11px 22px;border-radius:100px;border:2px solid var(--line);
+  background:transparent;color:var(--ink-soft);cursor:pointer;transition:.25s;
+}
+.tab-btn.active,.tab-btn:hover{background:var(--maroon);border-color:var(--maroon);color:#fff;}
+.menu-panel{display:none;}
+.menu-panel.active{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.dish-card{
+  display:flex;gap:18px;background:var(--ivory);border-radius:18px;padding:16px;
+  border:1px solid var(--line);transition:transform .25s ease, box-shadow .25s ease;
+}
+.dish-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.dish-card img{width:96px;height:96px;border-radius:14px;object-fit:cover;flex:none;}
+.dish-info{flex:1;display:flex;flex-direction:column;}
+.dish-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.dish-top h4{font-size:19px;color:var(--ink);}
+.dish-price{font-family:var(--font-display);color:var(--vermilion);font-weight:700;font-size:17px;white-space:nowrap;}
+.dish-desc{font-size:14px;color:var(--ink-soft);margin-top:4px;}
+.dish-tag{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--teal-deep);background:rgba(11,110,79,.1);padding:3px 10px;border-radius:100px;width:fit-content;}
+
+/* ============ CHEF SPECIAL ============ */
+.special{
+  padding:90px 0;background:var(--teal);color:#fff8ea;position:relative;overflow:hidden;
+}
+.special::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%, rgba(255,255,255,.08), transparent 40%);}
+.special-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;position:relative;}
+.special-grid img{border-radius:24px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);border:6px solid rgba(255,255,255,.15);}
+.special .eyebrow{color:var(--marigold);}
+.special .eyebrow::before{background:#fff;}
+.special h2{color:#fff8ea;}
+.special p{color:rgba(255,248,234,.85);margin:16px 0 26px;font-size:16.5px;max-width:520px;}
+.special-price{font-family:var(--font-display);font-size:40px;color:var(--marigold);margin-bottom:22px;}
+.special-price span{font-size:16px;color:rgba(255,248,234,.75);font-family:var(--font-body);}
+
+/* ============ GALLERY ============ */
+.gallery{padding:100px 0;background:var(--ivory);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:14px;margin-top:44px;}
+.gallery-grid a{border-radius:16px;overflow:hidden;position:relative;}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.gallery-grid a:hover img{transform:scale(1.12);}
+.gallery-grid a::after{content:attr(data-label);position:absolute;left:0;right:0;bottom:0;padding:14px 12px 10px;
+  font-family:var(--font-tag);font-weight:600;font-size:13px;color:#fff;
+  background:linear-gradient(0deg, rgba(43,24,16,.75), transparent);
+  opacity:0;transition:opacity .3s ease;}
+.gallery-grid a:hover::after{opacity:1;}
+.g-big{grid-column:span 2;grid-row:span 2;}
+
+/* ============ TESTIMONIALS ============ */
+.reviews{padding:100px 0;background:var(--paper);}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;}
+.review-card{background:var(--ivory);border-radius:20px;padding:30px;border:1px solid var(--line);position:relative;}
+.review-card .stars{color:var(--marigold-deep);font-size:15px;margin-bottom:14px;letter-spacing:2px;}
+.review-card p{font-size:15.5px;color:var(--ink-soft);margin-bottom:20px;}
+.reviewer{display:flex;align-items:center;gap:12px;}
+.reviewer .avatar{width:44px;height:44px;border-radius:50%;background:var(--marigold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;}
+.reviewer b{display:block;font-size:14.5px;color:var(--ink);}
+.reviewer span{font-size:12.5px;color:var(--ink-soft);}
+
+/* ============ RESERVATION ============ */
+.reserve{padding:100px 0;background:var(--maroon);color:#fff8ea;position:relative;overflow:hidden;}
+.reserve::before{content:"🍛";position:absolute;font-size:340px;opacity:.05;right:-60px;top:-80px;transform:rotate(12deg);}
+.reserve-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;position:relative;}
+.reserve .eyebrow{color:var(--marigold);}
+.reserve .eyebrow::before{background:#fff;}
+.reserve h2{color:#fff8ea;}
+.reserve p{color:rgba(255,248,234,.8);margin:14px 0 0;font-size:16px;max-width:420px;}
+.reserve-form{background:var(--paper);border-radius:24px;padding:36px;box-shadow:var(--shadow);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:13px;font-weight:600;color:var(--ink-soft);}
+.field input,.field select{
+  padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);
+  font-family:var(--font-body);font-size:15px;background:#fff;color:var(--ink);
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--vermilion);}
+.reserve-form .btn{width:100%;margin-top:6px;}
+.form-msg{margin-top:14px;font-size:14px;font-weight:600;color:var(--teal-deep);display:none;}
+.form-msg.show{display:block;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:#e9dcc9;padding:70px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1);}
+.footer-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:24px;color:#fff8ea;margin-bottom:14px;}
+.footer-logo .mark{width:36px;height:36px;border-radius:50%;background:conic-gradient(from 220deg,var(--marigold),var(--vermilion),var(--teal));}
+footer h5{font-family:var(--font-tag);font-size:14px;letter-spacing:.06em;color:#fff8ea;margin-bottom:18px;text-transform:uppercase;}
+footer p{color:#bfa98d;font-size:14.5px;}
+.foot-links li{margin-bottom:10px;}
+.foot-links a{color:#d8c6ad;font-size:14.5px;transition:.2s;}
+.foot-links a:hover{color:var(--marigold);}
+.foot-contact li{color:#d8c6ad;font-size:14.5px;margin-bottom:12px;display:flex;gap:10px;}
+.hours-row{display:flex;justify-content:space-between;font-size:14px;color:#d8c6ad;margin-bottom:10px;}
+.hours-row b{color:#fff8ea;font-weight:600;}
+.newsletter{display:flex;margin-top:14px;border-radius:100px;overflow:hidden;background:rgba(255,255,255,.08);}
+.newsletter input{flex:1;background:transparent;border:none;padding:13px 16px;color:#fff8ea;font-family:var(--font-body);}
+.newsletter input::placeholder{color:#a08a6f;}
+.newsletter button{background:var(--vermilion);color:#fff;border:none;padding:0 20px;cursor:pointer;font-weight:600;}
+.social-row{display:flex;gap:12px;margin-top:16px;}
+.social-row a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.25s;}
+.social-row a:hover{background:var(--vermilion);}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-size:13.5px;color:#a08a6f;flex-wrap:wrap;gap:10px;}
+
+/* ============ REVEAL ANIM ============ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .hero-grid,.about-grid,.special-grid,.reserve-grid{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(3){border-left:none;}
+  .menu-panel.active{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .g-big{grid-column:span 2;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:760px){
+  .nav-links,.nav-cta .btn-outline{display:none;}
+  .burger{display:flex;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .about-collage{height:340px;}
+}
+.mobile-menu{
+  position:fixed;inset:0 0 0 30%;background:var(--paper);z-index:205;
+  transform:translateX(100%);transition:transform .35s ease;
+  padding:100px 34px;display:flex;flex-direction:column;gap:26px;
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:var(--font-display);font-size:24px;color:var(--maroon);}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="container nav-inner">
+    <a href="#home" class="logo"><span class="mark">র</span>রসনাবিলাস</a>
+    <nav class="nav-links">
+      <a href="#home">হোম</a>
+      <a href="#about">আমাদের গল্প</a>
+      <a href="#menu">মেনু</a>
+      <a href="#gallery">গ্যালারি</a>
+      <a href="#reviews">রিভিউ</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#reserve" class="btn btn-outline">টেবিল বুক করুন</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">হোম</a>
+  <a href="#about">আমাদের গল্প</a>
+  <a href="#menu">মেনু</a>
+  <a href="#gallery">গ্যালারি</a>
+  <a href="#reviews">রিভিউ</a>
+  <a href="#contact">যোগাযোগ</a>
+  <a href="#reserve" class="btn btn-primary" style="margin-top:10px;">টেবিল বুক করুন</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">ঢাকার ঘরোয়া রান্নাঘর থেকে</span>
+      <h1>প্রতিটি পাতে জমে থাকা <em>ভালোবাসার</em> স্বাদ</h1>
+      <p class="hero-sub">খাঁটি সরিষার তেল, বাছাই করা টাটকা মাছ আর দাদির খাতার রেসিপি — রসনাবিলাসে প্রতিদিন রান্না হয় ইলিশ থেকে কাচ্চি বিরিয়ানি, ভর্তা থেকে রসগোল্লা, একদম ঘরের হাতে বানানোর মতো করে।</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">🍽️ মেনু দেখুন</a>
+        <a href="#reserve" class="btn btn-outline">টেবিল বুক করুন</a>
+      </div>
+      <div class="hero-mini-stats">
+        <div><b>১৮+</b><span>বছরের রান্নার ঐতিহ্য</span></div>
+        <div><b>৬০+</b><span>পদের সম্ভার</span></div>
+        <div><b>৪.৮ ★</b><span>গ্রাহক রেটিং</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="plate-frame">
+        <img class="plate-img" src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="গরম ভাপ ওঠা কাচ্চি বিরিয়ানি">
+        <div class="floating-badge b1"><span class="ico">🌶️</span> আজকের স্পেশাল</div>
+        <div class="floating-badge b2"><span class="ico">🔥</span> সরিষা ইলিশ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RIBBON MARQUEE ============ -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>টাটকা ইলিশ ভাপা</span><span>কাচ্চি বিরিয়ানি</span><span>মায়ের হাতের ভর্তা</span><span>রসগোল্লা ও মিষ্টি দই</span><span>মাটন তেহারি</span><span>চিংড়ি মালাইকারি</span>
+    <span>টাটকা ইলিশ ভাপা</span><span>কাচ্চি বিরিয়ানি</span><span>মায়ের হাতের ভর্তা</span><span>রসগোল্লা ও মিষ্টি দই</span><span>মাটন তেহারি</span><span>চিংড়ি মালাইকারি</span>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="container stats-inner">
+    <div class="stat reveal"><b>৫০০+</b><span>প্রতিদিনের তৃপ্ত গ্রাহক</span></div>
+    <div class="stat reveal"><b>৬টি</b><span>জেলার আঞ্চলিক পদ</span></div>
+    <div class="stat reveal"><b>১০০%</b><span>ঘরোয়া মশলা ও উপকরণ</span></div>
+    <div class="stat reveal"><b>৩০ মি.</b><span>ফ্রি হোম ডেলিভারি</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-collage reveal">
+      <img class="img1" src="https://images.unsplash.com/photo-1706145779556-f2c642db2699?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="ঘরোয়া বাংলা থালা">
+      <img class="img2" src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="বাংলা মিষ্টি">
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">আমাদের গল্প</span>
+      <h2 class="section-title">একটা ছোট্ট রান্নাঘর থেকে শুরু</h2>
+      <p>২০০৭ সালে পুরান ঢাকার এক গলির ছোট্ট রান্নাঘরে দাদির নিজের হাতে লেখা রেসিপির খাতা নিয়ে শুরু হয়েছিল রসনাবিলাসের পথচলা। আজও আমরা সেই একই নিয়ম মেনে চলি — খাঁটি সরিষার তেল, ভোরবেলা কেনা টাটকা মাছ, আর হাতে বাটা মশলা। কোনো শর্টকাট নেই, শুধু ধৈর্য আর ভালোবাসা।</p>
+      <p>আমাদের রাঁধুনিরা প্রত্যেকে ঢাকা, বরিশাল, খুলনা ও সিলেটের আলাদা আলাদা ঐতিহ্যবাহী রান্নার ঘরানা থেকে এসেছেন, যাতে একই ছাদের নিচে আপনি পুরো বাংলাদেশের স্বাদ খুঁজে পান।</p>
+      <div class="about-list">
+        <li><span class="tick">✓</span> প্রতিদিন সকালে বাজার থেকে টাটকা উপকরণ</li>
+        <li><span class="tick">✓</span> কোনো প্রিজারভেটিভ বা কৃত্রিম রঙ ব্যবহার হয় না</li>
+        <li><span class="tick">✓</span> পারিবারিক রেসিপি, তিন প্রজন্মের ঐতিহ্য</li>
+      </div>
+      <a href="#menu" class="btn btn-dark">মেনু ঘুরে আসুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-head reveal">
+      <span class="eyebrow">আমাদের মেনু</span>
+      <h2 class="section-title">যা খুশি বাছুন, স্বাদ থাকবে ঘরের মতোই</h2>
+      <p class="section-lead">ভাত থেকে মিষ্টি — প্রতিটি পদ রান্না হয় দিনের অর্ডার অনুযায়ী, তাজা তাজা।</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="rice">ভাত ও বিরিয়ানি</button>
+      <button class="tab-btn" data-tab="fish">মাছের পদ</button>
+      <button class="tab-btn" data-tab="meat">মাংসের পদ</button>
+      <button class="tab-btn" data-tab="bhorta">ভর্তা ও ভাজি</button>
+      <button class="tab-btn" data-tab="sweet">মিষ্টান্ন ও পানীয়</button>
+    </div>
+
+    <div class="menu-panel active" id="rice">
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="কাচ্চি বিরিয়ানি"><div class="dish-info"><div class="dish-top"><h4>কাচ্চি বিরিয়ানি (খাসি)</h4><span class="dish-price">৳৩৫০</span></div><p class="dish-desc">বাসমতি চাল, নরম খাসির মাংস আর কেওড়া জলের ঘ্রাণে রান্না</p><span class="dish-tag">সবচেয়ে জনপ্রিয়</span></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="মোরগ পোলাও"><div class="dish-info"><div class="dish-top"><h4>মোরগ পোলাও</h4><span class="dish-price">৳২৮০</span></div><p class="dish-desc">ঘি-তে ভাজা পোলাও চাল আর দেশি মুরগির টুকরো</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="ভুনা খিচুড়ি"><div class="dish-info"><div class="dish-top"><h4>ভুনা খিচুড়ি</h4><span class="dish-price">৳১৮০</span></div><p class="dish-desc">মুগ ডাল আর চালের মিশেলে বৃষ্টির দিনের প্রিয় পদ</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1719239885399-f87d992e0f18?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="উৎসবের থালা"><div class="dish-info"><div class="dish-top"><h4>উৎসবের থালা</h4><span class="dish-price">৳১৫০</span></div><p class="dish-desc">গরম ভাত, ডাল, একটা ভাজি আর আচার মিশিয়ে জমজমাট এক থালা</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="fish">
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1706145779556-f2c642db2699?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="সরিষা ইলিশ"><div class="dish-info"><div class="dish-top"><h4>সরিষা ইলিশ</h4><span class="dish-price">৳৪৫০</span></div><p class="dish-desc">পদ্মার তাজা ইলিশ, কাঁচা সরিষা বাটা আর কালোজিরায় রান্না</p><span class="dish-tag">শেফের পছন্দ</span></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1609074071587-19e4e1e40943?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="চিংড়ি মালাইকারি"><div class="dish-info"><div class="dish-top"><h4>চিংড়ি মালাইকারি</h4><span class="dish-price">৳৩৮০</span></div><p class="dish-desc">নারকেলের দুধে রান্না বড় চিংড়ি, খুলনার ঐতিহ্যবাহী রেসিপি</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1694953593181-6ce423500712?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="রুই মাছের ঝোল"><div class="dish-info"><div class="dish-top"><h4>রুই মাছের ঝোল</h4><span class="dish-price">৳২৪০</span></div><p class="dish-desc">আলু আর টমেটো দিয়ে হালকা ঝোলে রান্না রুই মাছ</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1633457027853-106d9bed16ce?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="পাবদা মাছের ঝাল"><div class="dish-info"><div class="dish-top"><h4>পাবদা মাছের ঝাল</h4><span class="dish-price">৳২৬০</span></div><p class="dish-desc">ঝাল ঝাল কাঁচামরিচ বাটায় রান্না ছোট পাবদা মাছ</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="meat">
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1633945274309-2c16c9682a8c?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="মাটন তেহারি"><div class="dish-info"><div class="dish-top"><h4>মাটন তেহারি</h4><span class="dish-price">৳৪২০</span></div><p class="dish-desc">তেহারির চাল, ছোট আলু আর কষানো নরম খাসির মাংসের ঘন মশলার মিশেল</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="মুরগির কষা মাংস"><div class="dish-info"><div class="dish-top"><h4>মুরগির কষা মাংস</h4><span class="dish-price">৳৩০০</span></div><p class="dish-desc">পেঁয়াজ-মশলায় ধীরে কষানো দেশি মুরগি</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1716550781939-beb7d7247aae?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="গরুর ভুনা"><div class="dish-info"><div class="dish-top"><h4>গরুর ভুনা</h4><span class="dish-price">৳৩৫০</span></div><p class="dish-desc">গরম মশলায় ঘন্টাখানেক ধরে কষানো গরুর মাংস</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="bhorta">
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1720949579179-b4d04403f548?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="আলু ভর্তা"><div class="dish-info"><div class="dish-top"><h4>আলু ভর্তা</h4><span class="dish-price">৳৬০</span></div><p class="dish-desc">সরিষার তেল, কাঁচামরিচ আর পেঁয়াজে মাখা আলু ভর্তা</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1705313381636-672463bfa6fa?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="বেগুন ভাজা"><div class="dish-info"><div class="dish-top"><h4>বেগুন ভাজা</h4><span class="dish-price">৳৭০</span></div><p class="dish-desc">হলুদ-মরিচে মাখানো মুচমুচে ভাজা বেগুন</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1679279727895-bd5c9fb9c1a0?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="শুঁটকি ভর্তা"><div class="dish-info"><div class="dish-top"><h4>শুঁটকি ভর্তা</h4><span class="dish-price">৳৯০</span></div><p class="dish-desc">ঝাঁঝালো শুঁটকি মাছ আর কাঁচামরিচের ভর্তা</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1723208841184-3d91ba244c60?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="ডাল ভর্তা"><div class="dish-info"><div class="dish-top"><h4>ডাল ভর্তা</h4><span class="dish-price">৳৫০</span></div><p class="dish-desc">রসুন-পেঁয়াজে বাগাড় দেওয়া মসুর ডাল ভর্তা</p></div></div>
+    </div>
+
+    <div class="menu-panel" id="sweet">
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1695568180070-8b5acead5cf4?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="রসগোল্লা"><div class="dish-info"><div class="dish-top"><h4>রসগোল্লা (২ পিস)</h4><span class="dish-price">৳৬০</span></div><p class="dish-desc">ছানার নরম বল, হালকা মিষ্টি সিরায় ডোবানো</p><span class="dish-tag">মিষ্টিপ্রেমীদের প্রিয়</span></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1695568181558-034b7d3e49eb?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="মিষ্টি দই"><div class="dish-info"><div class="dish-top"><h4>মিষ্টি দই</h4><span class="dish-price">৳৮০</span></div><p class="dish-desc">মাটির পাত্রে জমানো ঘন মিষ্টি দই</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1695568181440-aca4dac18650?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="বোরহানি"><div class="dish-info"><div class="dish-top"><h4>বোরহানি</h4><span class="dish-price">৳৭০</span></div><p class="dish-desc">টক দই, পুদিনা আর মশলায় বানানো ঠান্ডা পানীয়</p></div></div>
+      <div class="dish-card"><img src="https://images.unsplash.com/photo-1699708263762-00ca477760bd?fm=jpg&q=70&w=300&auto=format&fit=crop" alt="দুধ চা"><div class="dish-info"><div class="dish-top"><h4>দুধ চা / রং চা</h4><span class="dish-price">৳৩০</span></div><p class="dish-desc">আদা-এলাচের ঘ্রাণে বানানো খাঁটি বাংলা চা</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHEF SPECIAL ============ -->
+<section class="special">
+  <div class="container special-grid">
+    <img src="https://images.unsplash.com/photo-1706145779556-f2c642db2699?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="সরিষা ইলিশ - আজকের বিশেষ পদ" class="reveal">
+    <div class="reveal">
+      <span class="eyebrow">আজকের বিশেষ পদ</span>
+      <h2 class="section-title">সরিষা ইলিশ</h2>
+      <p>পদ্মা নদীর সবচেয়ে তাজা ইলিশ বেছে, কাঁচা সরিষা আর কালোজিরা ফোড়নে ভাপে রান্না — এই পদটাই আমাদের রান্নাঘরের হৃদয়। সীমিত পরিমাণে প্রতিদিন তৈরি হয়, তাই আগে এলে আগে পাবেন।</p>
+      <div class="special-price">৳৪৫০ <span>/ প্লেট</span></div>
+      <a href="#reserve" class="btn btn-primary">এখনই অর্ডার করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="menu-head reveal">
+      <span class="eyebrow">রান্নাঘরের গ্যালারি</span>
+      <h2 class="section-title">চোখেও লাগুক তৃপ্তির স্বাদ</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <a class="g-big" data-label="কাচ্চি বিরিয়ানি" href="#"><img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="কাচ্চি বিরিয়ানি"></a>
+      <a data-label="পাবদা মাছের ঝাল" href="#"><img src="https://images.unsplash.com/photo-1633457027853-106d9bed16ce?fm=jpg&q=75&w=400&auto=format&fit=crop" alt="পাবদা মাছের ঝাল"></a>
+      <a data-label="চিংড়ি মালাইকারি" href="#"><img src="https://images.unsplash.com/photo-1609074071587-19e4e1e40943?fm=jpg&q=75&w=400&auto=format&fit=crop" alt="চিংড়ি মালাইকারি"></a>
+      <a data-label="বেগুন ভাজা" href="#"><img src="https://images.unsplash.com/photo-1705313381636-672463bfa6fa?fm=jpg&q=75&w=400&auto=format&fit=crop" alt="বেগুন ভাজা"></a>
+      <a data-label="রসগোল্লা" href="#"><img src="https://images.unsplash.com/photo-1695568180070-8b5acead5cf4?fm=jpg&q=75&w=400&auto=format&fit=crop" alt="মিষ্টি"></a>
+      <a data-label="বাংলা মিষ্টি" href="#"><img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?fm=jpg&q=75&w=400&auto=format&fit=crop" alt="বাংলা মিষ্টি"></a>
+      <a class="g-big" data-label="উৎসবের থালা" href="#"><img src="https://images.unsplash.com/photo-1719239885399-f87d992e0f18?fm=jpg&q=75&w=700&auto=format&fit=crop" alt="থালা"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="menu-head reveal">
+      <span class="eyebrow">গ্রাহকদের মতামত</span>
+      <h2 class="section-title">তাদের কথায়ই বলা যাক</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"সরিষা ইলিশটা খেয়ে সত্যি মনে হলো নানুর হাতের রান্না খাচ্ছি। ঝাল আর মিষ্টির ব্যালেন্স একদম নিখুঁত।"</p>
+        <div class="reviewer"><div class="avatar">তা</div><div><b>তাসনিম আহমেদ</b><span>ধানমন্ডি, ঢাকা</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"অফিসের পার্টির জন্য কাচ্চি অর্ডার করেছিলাম, সবাই এত প্রশংসা করেছে যে এখন প্রতি মাসেই অর্ডার করি।"</p>
+        <div class="reviewer"><div class="avatar">রা</div><div><b>রাফিদ ইসলাম</b><span>উত্তরা, ঢাকা</span></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"ভর্তার প্লেটটা একদম গ্রামের বাড়ির স্বাদ মনে করিয়ে দেয়। ডেলিভারিও সময়মতো এসেছে, খাবারও গরম ছিল।"</p>
+        <div class="reviewer"><div class="avatar">মি</div><div><b>মিথিলা রহমান</b><span>বনানী, ঢাকা</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVE ============ -->
+<section class="reserve" id="reserve">
+  <div class="container reserve-grid">
+    <div class="reveal">
+      <span class="eyebrow">টেবিল বুকিং</span>
+      <h2 class="section-title">আজই একটা টেবিল রেখে দিন</h2>
+      <p>পরিবার নিয়ে খেতে আসুন কিংবা অফিসের আয়োজন — আমরা প্রস্তুত আপনার জন্য। বুকিং কনফার্ম হলে আমরা ফোনে জানিয়ে দেব।</p>
+    </div>
+    <form class="reserve-form reveal" id="reserveForm">
+      <div class="form-row">
+        <div class="field"><label>আপনার নাম</label><input type="text" placeholder="যেমন: সাদিয়া ইসলাম" required></div>
+        <div class="field"><label>ফোন নম্বর</label><input type="tel" placeholder="০১৭XXXXXXXX" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>তারিখ</label><input type="date" required></div>
+        <div class="field"><label>সময়</label><input type="time" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>অতিথি সংখ্যা</label>
+          <select><option>১ জন</option><option>২ জন</option><option selected>৩–৪ জন</option><option>৫–৮ জন</option><option>৮+ জন</option></select>
+        </div>
+        <div class="field"><label>অনুষ্ঠানের ধরন</label>
+          <select><option>সাধারণ ডিনার</option><option>জন্মদিন</option><option>পারিবারিক আয়োজন</option><option>অফিস পার্টি</option></select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">বুকিং কনফার্ম করুন</button>
+      <div class="form-msg" id="formMsg">✅ ধন্যবাদ! আপনার টেবিল বুকিং অনুরোধ পেয়েছি, শীঘ্রই ফোনে যোগাযোগ করা হবে।</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="mark"></span>রসনাবিলাস</div>
+        <p>ঘরোয়া বাংলা রান্নার আসল স্বাদ, প্রতিটি প্লেটে ভালোবাসা মিশিয়ে পরিবেশন করি আমরা ২০০৭ সাল থেকে।</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <h5>কুইক লিংক</h5>
+        <ul class="foot-links">
+          <li><a href="#about">আমাদের গল্প</a></li>
+          <li><a href="#menu">মেনু</a></li>
+          <li><a href="#gallery">গ্যালারি</a></li>
+          <li><a href="#reviews">রিভিউ</a></li>
+          <li><a href="#reserve">টেবিল বুকিং</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>যোগাযোগ</h5>
+        <ul class="foot-contact">
+          <li>📍 রোড ৭, ধানমন্ডি, ঢাকা ১২০৯</li>
+          <li>📞 ০১৭XX-XXXXXX</li>
+          <li>✉️ hello@roshonabilash.com</li>
+        </ul>
+      </div>
+      <div>
+        <h5>খোলার সময়</h5>
+        <div class="hours-row"><span>শনি – বৃহস্পতি</span><b>সকাল ১১টা – রাত ১১টা</b></div>
+        <div class="hours-row"><span>শুক্রবার</span><b>দুপুর ২টা – রাত ১১টা</b></div>
+        <h5 style="margin-top:22px;">নিউজলেটার</h5>
+        <form class="newsletter" onsubmit="event.preventDefault(); this.reset(); alert('সাবস্ক্রাইব করার জন্য ধন্যবাদ!');">
+          <input type="email" placeholder="আপনার ইমেইল" required>
+          <button type="submit">➤</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ২০২৬ রসনাবিলাস। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>তৈরি হয়েছে ভালোবাসা আর ইলিশের ঘ্রাণ দিয়ে 🐟</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// header shrink on scroll
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled',window.scrollY>40);
+});
+
+// mobile menu
+const burger=document.getElementById('burger');
+const mobileMenu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+// menu tabs
+const tabBtns=document.querySelectorAll('.tab-btn');
+const panels=document.querySelectorAll('.menu-panel');
+tabBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    tabBtns.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// reveal on scroll
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// reservation form fake-submit
+const form=document.getElementById('reserveForm');
+const msg=document.getElementById('formMsg');
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  msg.classList.add('show');
+  form.querySelectorAll('input,select').forEach(f=>{ if(f.type!=='submit') {} });
+  setTimeout(()=>{ form.reset(); },300);
+});
+</script>
+</body>
+</html>
